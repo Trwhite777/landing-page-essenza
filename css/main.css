@@ -1,3 +1,7 @@
+body {
+  margin: 0;
+}
+
 
 h1 , h2 {
 
@@ -24,17 +28,19 @@ p {
   background-size: cover;
   background-position: center;
   background-repeat: no-repeat;
+  height: 52rem;
+  width: auto;
 }
 
 
 
 .navbar {
   display: flex;
-  gap: 12rem;
+  gap: 30rem;
   margin-left: 40px;
   margin-right: 40px;
   align-items: center;
-    justify-content: center;
+  justify-content: center;
 }
 
 .navbar-links a {
@@ -42,13 +48,19 @@ p {
   color: white;
   transition: color 0.3s ease;
   font-family: 'Anybody', sans-serif;
+  
 }
 
 
 .navbar-links {
   list-style: none;
   display: flex;
-  gap: 1.5rem;
+  gap: 4rem;
   margin: 0;
   padding: 0;
+}
+
+.navbar .btn-whatsapp {
+  display: flex;
+  gap: 1rem;
 }
