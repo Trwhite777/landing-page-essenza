@@ -1,0 +1,54 @@
+
+h1 , h2 {
+
+    font-family: "Hanken Grotesk", sans-serif;
+    color: #E4BF70;
+
+}
+
+p {
+        font-family: "Hanken Grotesk", sans-serif;
+    color: white;
+}
+
+.logo {
+    font-family: "Climate Crisis";
+    color: #E4BF70;
+    font-size: 1.5rem;
+    font-weight: 400;
+}
+
+
+.hero {
+  background-image: url('../assets/img/main/Image74.webp');
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+}
+
+
+
+.navbar {
+  display: flex;
+  gap: 12rem;
+  margin-left: 40px;
+  margin-right: 40px;
+  align-items: center;
+    justify-content: center;
+}
+
+.navbar-links a {
+  text-decoration: none;
+  color: white;
+  transition: color 0.3s ease;
+  font-family: 'Anybody', sans-serif;
+}
+
+
+.navbar-links {
+  list-style: none;
+  display: flex;
+  gap: 1.5rem;
+  margin: 0;
+  padding: 0;
+}
