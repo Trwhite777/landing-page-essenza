@@ -24,12 +24,13 @@ p {
 
 
 .hero {
-  background-image: url('../assets/img/main/Image74.webp');
+  background-image: url('../assets/img/main/pexels-anis-salmani-208342252-11711819.webp');
   background-size: cover;
   background-position: center;
   background-repeat: no-repeat;
   height: 52rem;
   width: auto;
+  overlay: linear-gradient(rgba(0, 0, 0, 0.5), rgba(0, 0, 0, 0.5));
 }
 
 
