@@ -1,0 +1,67 @@
+body {
+  margin: 0;
+}
+
+
+h1 , h2 {
+
+    font-family: "Hanken Grotesk", sans-serif;
+    color: #E4BF70;
+
+}
+
+p {
+        font-family: "Hanken Grotesk", sans-serif;
+    color: white;
+}
+
+.logo {
+    font-family: "Climate Crisis";
+    color: #E4BF70;
+    font-size: 1.5rem;
+    font-weight: 400;
+}
+
+
+.hero {
+  background-image: url('../assets/img/main/pexels-anis-salmani-208342252-11711819.webp');
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+  height: 52rem;
+  width: auto;
+  overlay: linear-gradient(rgba(0, 0, 0, 0.5), rgba(0, 0, 0, 0.5));
+}
+
+
+
+.navbar {
+  display: flex;
+  gap: 30rem;
+  margin-left: 40px;
+  margin-right: 40px;
+  align-items: center;
+  justify-content: center;
+}
+
+.navbar-links a {
+  text-decoration: none;
+  color: white;
+  transition: color 0.3s ease;
+  font-family: 'Anybody', sans-serif;
+  
+}
+
+
+.navbar-links {
+  list-style: none;
+  display: flex;
+  gap: 4rem;
+  margin: 0;
+  padding: 0;
+}
+
+.navbar .btn-whatsapp {
+  display: flex;
+  gap: 1rem;
+}
