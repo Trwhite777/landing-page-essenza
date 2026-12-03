@@ -120,6 +120,78 @@ h1, h2 {
 }
 
 
+/* ---------- 2.1 PANTALLA DE CARGA ----------
+   El <div class="loader" id="loader"> va al inicio del <body>.
+   main.js le agrega la clase .oculto cuando la página termina de cargar.
+   Si el JavaScript falla, igual desaparece solo a los 3 segundos. */
+.loader {
+  position: fixed;
+  inset: 0;
+  z-index: 9999;                 /* por encima de todo */
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 24px;
+  background: var(--fondo);
+  transition: opacity 0.4s ease, visibility 0.4s ease;
+  animation: loader-respaldo 0.4s ease 3s forwards;
+}
+
+.loader.oculto {
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+}
+
+.loader-marca {
+  font-family: var(--fuente);    /* la misma letra del resto de la página */
+  font-size: 28px;
+  font-weight: 500;
+  line-height: 1;
+  letter-spacing: 0.08em;
+  color: var(--dorado);
+  text-transform: uppercase;
+  animation: loader-latido 1.6s ease-in-out infinite;
+}
+
+/* Barra delgada con un destello dorado que va y viene */
+.loader-barra {
+  position: relative;
+  width: 160px;
+  height: 2px;
+  border-radius: 2px;
+  background: rgba(228, 191, 112, 0.2);
+  overflow: hidden;
+}
+
+.loader-barra::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 0;
+  width: 40%;
+  border-radius: 2px;
+  background: var(--dorado);
+  animation: loader-barra 1.2s ease-in-out infinite;
+}
+
+@keyframes loader-latido {
+  0%, 100% { opacity: 0.55; transform: scale(0.98); }
+  50%      { opacity: 1;    transform: scale(1); }
+}
+
+@keyframes loader-barra {
+  from { transform: translateX(-100%); }
+  to   { transform: translateX(250%); }
+}
+
+@keyframes loader-respaldo {
+  to { opacity: 0; visibility: hidden; pointer-events: none; }
+}
+
+
 /* ==========================================================================
    3. INDEX.HTML — de arriba hacia abajo
    ========================================================================== */
@@ -158,6 +230,88 @@ h1, h2 {
   display: flex;
   gap: 24px;
   font-size: 14px;
+}
+
+/* Menú hamburguesa (móvil).
+   main.js crea el botón .hamburguesa y le pone la clase .menu-movil a .navbar;
+   con .menu-abierto el panel de enlaces se despliega. Sin JavaScript se
+   conserva la fila de enlaces deslizable de arriba. */
+.hamburguesa {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+  width: 44px;
+  height: 44px;
+  padding: 0;
+  border: 1px solid rgba(250, 245, 233, 0.4);
+  border-radius: 50%;
+  background: rgba(8, 22, 47, 0.35);
+  cursor: pointer;
+}
+
+.hamburguesa span {
+  display: block;
+  width: 20px;
+  height: 2px;
+  border-radius: 2px;
+  background: var(--crema);
+  transition: transform 0.3s ease, opacity 0.2s ease;
+}
+
+/* Al abrir, las tres rayas forman una X */
+.hamburguesa[aria-expanded="true"] span:nth-child(1) { transform: translateY(7px) rotate(45deg); }
+.hamburguesa[aria-expanded="true"] span:nth-child(2) { opacity: 0; }
+.hamburguesa[aria-expanded="true"] span:nth-child(3) { transform: translateY(-7px) rotate(-45deg); }
+
+.hamburguesa:focus-visible {
+  outline: 2px solid var(--dorado);
+  outline-offset: 2px;
+}
+
+/* WhatsApp y hamburguesa juntos a la derecha */
+.navbar.menu-movil .btn-whatsapp {
+  margin-left: auto;
+}
+
+/* Panel de enlaces: cerrado por defecto, se despliega hacia abajo */
+.navbar.menu-movil > .menu-panel {
+  order: 3;
+  width: 100%;
+  max-height: 0;
+  overflow: hidden;
+  visibility: hidden;
+  border-radius: var(--radio);
+  background: rgba(8, 22, 47, 0.94);
+  transition: max-height 0.35s ease, visibility 0.35s;
+}
+
+.navbar.menu-abierto > .menu-panel {
+  max-height: 360px;
+  visibility: visible;
+}
+
+/* Enlaces en columna, con línea separadora */
+.navbar.menu-movil .menu-enlaces,
+.navbar.menu-movil > .menu-enlaces {
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+  padding: 4px 16px;
+  font-size: 16px;
+}
+
+.navbar.menu-movil .menu-enlaces a {
+  display: block;
+  padding: 14px 0;
+  white-space: normal;
+  border-bottom: 1px solid rgba(250, 245, 233, 0.12);
+}
+
+.navbar.menu-movil .menu-enlaces li:last-child a,
+.navbar.menu-movil .menu-enlaces > a:last-child {
+  border-bottom: 0;
 }
 
 .navbar-links a {
@@ -608,6 +762,70 @@ h1, h2 {
   color: var(--gris-azul);
 }
 
+/* Preguntas desplegables (main.js agrega la clase .acordeon a cada <li>,
+   envuelve la respuesta en .respuesta y abre/cierra con la clase .abierta).
+   Sin JavaScript, todas las respuestas se ven abiertas. */
+.preguntas li.acordeon {
+  gap: 0;
+}
+
+.preguntas li.acordeon .pregunta {
+  position: relative;
+  padding-right: 40px;
+  cursor: pointer;
+  user-select: none;
+}
+
+/* Signo "+" hecho con dos rayas; al abrir se vuelve "−" */
+.preguntas li.acordeon .pregunta::before,
+.preguntas li.acordeon .pregunta::after {
+  content: "";
+  position: absolute;
+  top: 50%;
+  right: 4px;
+  width: 16px;
+  height: 2px;
+  margin-top: -1px;
+  background: var(--dorado);
+  transition: transform 0.3s ease;
+}
+
+.preguntas li.acordeon .pregunta::after {
+  transform: rotate(90deg);
+}
+
+.preguntas li.acordeon.abierta .pregunta::after {
+  transform: rotate(0deg);
+}
+
+.preguntas li.acordeon .pregunta:focus-visible {
+  outline: 2px solid var(--dorado);
+  outline-offset: 4px;
+  border-radius: 4px;
+}
+
+/* Respuesta: se despliega animando la altura (truco con grid 0fr -> 1fr) */
+.respuesta {
+  display: grid;
+  grid-template-rows: 0fr;
+  visibility: hidden;
+  transition: grid-template-rows 0.35s ease, visibility 0.35s;
+}
+
+.respuesta-interno {
+  min-height: 0;
+  overflow: hidden;
+}
+
+.respuesta-interno > small {
+  padding-top: 12px;
+}
+
+.preguntas li.abierta .respuesta {
+  grid-template-rows: 1fr;
+  visibility: visible;
+}
+
 
 /* ---------- 3.7 FOOTER ---------- */
 /* El <footer class="footer"> del HTML está vacío; el contenido real está en el
@@ -726,6 +944,7 @@ body > .Perfumes > p {
 .top-products-list li[hidden] {
   display: none;
 }
+
 
 
 /* ==========================================================================
@@ -875,6 +1094,11 @@ html {
     animation: none !important;
     transition: none !important;
   }
+
+  /* El respaldo de la pantalla de carga debe seguir funcionando */
+  .loader {
+    animation: loader-respaldo 0.01s linear 3s forwards !important;
+  }
 }
 
 
@@ -930,6 +1154,47 @@ html {
 
   .navbar-links a {
     white-space: normal;
+  }
+
+  /* Menú: sin hamburguesa, enlaces en fila como antes */
+  .hamburguesa {
+    display: none;
+  }
+
+  .navbar.menu-movil .btn-whatsapp {
+    margin-left: 0;
+  }
+
+  .navbar.menu-movil > .menu-panel {
+    order: 0;
+    width: auto;
+    max-height: none;
+    overflow: visible;
+    visibility: visible;
+    border-radius: 0;
+    background: none;
+  }
+
+  .navbar.menu-movil .menu-enlaces,
+  .navbar.menu-movil > .menu-enlaces {
+    flex-direction: row;
+    gap: 48px;
+    padding: 0;
+    font-size: 16px;
+  }
+
+  .navbar.menu-movil .menu-enlaces a {
+    display: inline;
+    padding: 0;
+    border-bottom: 0;
+    white-space: normal;
+  }
+
+  /* con mouse, el subrayado del menú necesita su espacio de 4px */
+  @media (hover: hover) {
+    .navbar.menu-movil .menu-enlaces a {
+      padding-bottom: 4px;
+    }
   }
 
   .btn-whatsapp {
