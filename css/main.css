@@ -1,67 +1,872 @@
+
+:root {
+  /* Colores */
+  --fondo:        #08162F;   /* azul oscuro principal */
+  --superficie:   #112440;   /* tarjetas y sección "Sobre nosotros" */
+  --footer:       #050F23;   /* fondo del footer */
+  --dorado:       #E4BF70;   /* títulos, botones, logo */
+  --crema:        #FAF5E9;   /* texto principal */
+  --gris-azul:    #BBC8DD;   /* texto secundario */
+  --borde:        #4F6381;   /* líneas y bordes */
+  --whatsapp:     #FEC448;   /* botón de WhatsApp */
+
+  /* Fuentes */
+  --fuente:       "Hanken Grotesk", sans-serif;
+  --fuente-logo:  "Climate Crisis", sans-serif;
+
+  /* Medidas */
+  --margen:       16px;      /* espacio a los lados de la página */
+  --separacion:   12px;      /* espacio entre tarjetas */
+  --radio:        12px;      /* esquinas de tarjetas e imágenes */
+  --radio-chico:  6px;       /* esquinas de las etiquetas */
+}
+
+
+/* ==========================================================================
+   2. BASE
+   ========================================================================== */
+* {
+  box-sizing: border-box;
+}
+.logo img {
+  height: 24px;
+  width: auto;
+}
+
 body {
   margin: 0;
+  background: var(--fondo);
+  color: var(--crema);
+  font-family: var(--fuente);
+  font-size: 16px;
+  line-height: 24px;
+  letter-spacing: -0.02em;
 }
 
-
-h1 , h2 {
-
-    font-family: "Hanken Grotesk", sans-serif;
-    color: #E4BF70;
-
-}
-
-p {
-        font-family: "Hanken Grotesk", sans-serif;
-    color: white;
-}
-
-.logo {
-    font-family: "Climate Crisis";
-    color: #E4BF70;
-    font-size: 1.5rem;
-    font-weight: 400;
-}
-
-
-.hero {
-  background-image: url('../assets/img/main/pexels-anis-salmani-208342252-11711819.webp');
-  background-size: cover;
-  background-position: center;
-  background-repeat: no-repeat;
-  height: 52rem;
-  width: auto;
-  overlay: linear-gradient(rgba(0, 0, 0, 0.5), rgba(0, 0, 0, 0.5));
-}
-
-
-
-.navbar {
-  display: flex;
-  gap: 30rem;
-  margin-left: 40px;
-  margin-right: 40px;
-  align-items: center;
-  justify-content: center;
-}
-
-.navbar-links a {
-  text-decoration: none;
-  color: white;
-  transition: color 0.3s ease;
-  font-family: 'Anybody', sans-serif;
-  
-}
-
-
-.navbar-links {
-  list-style: none;
-  display: flex;
-  gap: 4rem;
+h1, h2, p, small, ul {
   margin: 0;
   padding: 0;
 }
 
-.navbar .btn-whatsapp {
+ul    { list-style: none; }
+a     { color: inherit; text-decoration: none; }
+img   { display: block; max-width: 100%; }
+small { display: block; font-size: 16px; }
+
+h1, h2 {
+  color: var(--dorado);
+  font-weight: 400;
+}
+
+/* Logo (texto con la fuente Climate Crisis) */
+.logo {
+  font-family: var(--fuente-logo);
+  font-size: 14px;
+  line-height: 1;
+  color: var(--dorado);
+}
+
+/* Botón dorado en forma de píldora.
+   Se usa en: .btn (varios sitios) y .boton-enlace (sección Perfumes). */
+.btn,
+.boton-enlace {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 8px 16px;
+  border-radius: 100px;
+  background: var(--dorado);
+  color: var(--fondo);
+  font-size: 14px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: opacity 0.2s ease;
+}
+
+.btn:hover,
+.boton-enlace:hover {
+  opacity: 0.85;
+}
+
+
+/* ==========================================================================
+   3. INDEX.HTML — de arriba hacia abajo
+   ========================================================================== */
+
+/* ---------- 3.1 HERO (imagen de fondo + menú + texto) ---------- */
+.hero {
   display: flex;
-  gap: 1rem;
+  flex-direction: column;
+  min-height: 852px;
+  /* El degradado es el oscurecido de 30% que tiene la imagen en Figma */
+  background:
+    linear-gradient(rgba(8, 22, 47, 0.3), rgba(8, 22, 47, 0.3)),
+    url('../assets/img/main/pexels-anis-salmani-208342252-11711819.webp');
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+}
+
+/* Menú: logo + WhatsApp arriba, enlaces en una fila deslizable debajo */
+.navbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px 16px;
+  padding: 18px var(--margen);
+}
+
+.navbar > div:nth-child(2) {   /* el <div> que envuelve los enlaces */
+  order: 3;
+  width: 100%;
+  overflow-x: auto;
+}
+
+.navbar-links {
+  display: flex;
+  gap: 24px;
+  font-size: 14px;
+}
+
+.navbar-links a {
+  color: var(--crema);
+  font-weight: 500;
+  white-space: nowrap;
+  transition: color 0.2s ease;
+}
+
+.navbar-links a:hover {
+  color: var(--dorado);
+}
+
+/* Botón de WhatsApp (ícono + texto) */
+.btn-whatsapp {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 5px 12px 5px 6px;
+  border-radius: 100px;
+  background: var(--whatsapp);
+  color: #fff;
+  font-size: 14px;
+  font-weight: 500;
+}
+
+.btn-whatsapp img {
+  width: 24px;
+  height: 24px;
+}
+
+/* Texto principal del hero, pegado abajo */
+.hero-seccion {
+  flex: 1;
+  display: flex;
+  align-items: flex-end;
+  padding: 24px var(--margen) 40px;
+}
+
+.hero-text {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 20px;
+  max-width: 640px;
+}
+
+.hero-text h1 {
+  font-size: 40px;
+  line-height: 44px;
+}
+
+.hero-text p {
+  max-width: 520px;
+}
+
+/* El hero del Figma usa la imagen de fondo, no una imagen aparte */
+.hero-image {
+  display: none;
+}
+
+
+/* ---------- 3.2 LISTAS DE PRODUCTOS ("Lo más vendido" y "Perfumes") ---------- */
+
+/* Contenedor de cada sección */
+.top-products {
+  padding: 40px var(--margen);
+}
+
+/* Título + botón en una fila */
+.top-products-text {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  min-height: 40px;
+  margin-bottom: 16px;
+}
+
+/* "Perfumes": el título y el botón son hijos directos, usamos grid */
+.Perfumes {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  align-items: center;
+  row-gap: 16px;
+  padding: 40px var(--margen);
+}
+
+.Perfumes .top-products-list {
+  grid-column: 1 / -1;           /* la lista ocupa todo el ancho */
+}
+
+/* Títulos de sección ("Lo más vendido", "Perfumes") */
+.top-products-text p,
+.Perfumes > p {
+  font-size: 20px;
+  line-height: 30px;
+  font-weight: 500;
+}
+
+/* Rejilla de tarjetas: 2 por fila */
+.top-products-list {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: var(--separacion);
+}
+
+/* Tarjeta de producto */
+.top-products-list li {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+/* Recuadro con la foto del perfume */
+.producto-content {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  aspect-ratio: 174 / 204;
+  margin-bottom: 6px;
+  border-radius: var(--radio);
+  background: var(--superficie);
+  overflow: hidden;
+}
+
+/* Etiqueta (Hombre / Mujer / Unisex), arriba a la izquierda */
+.producto-content p {
+  position: absolute;
+  top: 8px;
+  left: 8px;
+  padding: 4px 12px;
+  border: 1px solid var(--borde);
+  border-radius: var(--radio-chico);
+  background: var(--dorado);
+  color: var(--fondo);
+  font-size: 10px;
+  line-height: 14px;
+  font-weight: 500;
+}
+
+/* Primera imagen = corazón, arriba a la derecha */
+.producto-content img:nth-of-type(1) {
+  position: absolute;
+  top: 8px;
+  right: 8px;
+  width: 20px;
+  height: 20px;
+}
+
+/* Segunda imagen = foto del perfume, centrada */
+.producto-content img:nth-of-type(2) {
+  width: 82%;
+  height: 78%;
+  object-fit: contain;
+}
+
+/* Nombre, descripción y marca (textos de la tarjeta: 12px) */
+.producto-info p {
+  font-size: 12px;
+  line-height: 20px;
+}
+
+.producto-info p:first-child {
+  font-weight: 500;
+}
+
+/* La descripción se corta a 2 líneas para que las tarjetas no queden muy altas */
+.producto-info p:last-child {
+  color: var(--gris-azul);
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+.top-products-list li > small {
+  color: var(--gris-azul);
+  font-size: 12px;
+  line-height: 20px;
+}
+
+
+/* ---------- 3.3 GALERÍA (Él / Ella / Unisex) ---------- */
+.galeria {
+  padding: 24px var(--margen);
+}
+
+/* Móvil: una tarjeta debajo de otra */
+.galeria ul {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: var(--separacion);
+}
+
+.galeria li {
+  position: relative;
+  aspect-ratio: 361 / 260;
+  border-radius: var(--radio);
+  overflow: hidden;
+}
+
+.galeria img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+/* Capa azul de 30% sobre la foto, como en Figma */
+.galeria li::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: rgba(8, 22, 47, 0.3);
+}
+
+/* Texto centrado sobre la foto */
+.galeria h2 {
+  position: absolute;
+  inset: 0;
+  z-index: 1;                    /* por encima de la capa azul */
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 64px;
+  line-height: 72px;
+  text-transform: uppercase;
+}
+
+
+/* ---------- 3.4 SOBRE NOSOTROS ---------- */
+/* Móvil: texto arriba, imagen abajo */
+.sobre-nosotros {
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  gap: 32px;
+  padding: 40px var(--margen);
+  background: var(--superficie);
+}
+
+.sobre-nosotros-text {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 24px;
+  flex: 1;
+}
+
+/* Los textos sueltos (01 / 02 / 03) van en semi-negrita */
+.sobre-nosotros-text p {
+  font-weight: 500;
+}
+
+/* "EL UNIVERSO Essenza" en una sola línea */
+.sobre-nosotros #logo {
+  display: flex;
+  gap: 8px;
+  color: var(--dorado);
+  font-size: 14px;
+  text-transform: uppercase;
+}
+
+.sobre-nosotros h2 {
+  font-size: 40px;
+  line-height: 44px;
+}
+
+/* "Fragancia que cuenta tu historia" */
+.sobre-nosotros h2 + p {
+  font-size: 24px;
+  line-height: 32px;
+  font-weight: 400;
+}
+
+.sobre-nosotros small {
+  color: var(--gris-azul);
+}
+
+.sobre-nosotros > img {
+  flex: 1;
+  width: 100%;
+  max-width: none;
+  aspect-ratio: 361 / 340;
+  object-fit: cover;
+  border-radius: var(--radio);
+}
+
+
+/* ---------- 3.5 RESEÑAS ---------- */
+/* Se usa #resenas (id) porque la clase del HTML tiene una comilla: resenas'seccion */
+#resenas {
+  padding: 24px var(--margen);
+}
+
+#resenas > p {
+  font-size: 16px;
+  line-height: 24px;
+  font-weight: 500;
+}
+
+#resenas > small {
+  margin-top: 8px;
+  color: var(--gris-azul);
+  font-size: 13px;
+}
+
+/* Móvil: una reseña por fila */
+#resenas > ul {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: var(--separacion);
+  margin-top: 16px;
+}
+
+/* Cada reseña es una tarjeta con foto de fondo y texto abajo */
+#resenas li {
+  position: relative;
+  isolation: isolate;            /* mantiene las capas dentro de la tarjeta */
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  gap: 12px;
+  min-height: 308px;
+  padding: 16px;
+  border-radius: var(--radio);
+  overflow: hidden;
+}
+
+/* La foto (el img de .resenas-info) cubre todo el fondo de la tarjeta */
+.resenas-info > img {
+  position: absolute;
+  inset: 0;
+  z-index: -2;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+/* Degradado oscuro para que el texto se lea */
+#resenas li::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: linear-gradient(to bottom, rgba(17, 17, 17, 0) 40%, #111 100%);
+}
+
+#resenas li > p {
+  font-size: 16px;
+  line-height: 24px;
+  font-weight: 500;
+}
+
+/* Fila: autor a la izquierda, fecha a la derecha */
+.resenas-info {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.cliente {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 14px;
+  font-weight: 500;
+}
+
+.cliente img {
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  object-fit: cover;
+}
+
+
+/* ---------- 3.6 PREGUNTAS FRECUENTES ---------- */
+/* Móvil: título arriba, preguntas debajo */
+.seccion-preguntas-frecuentes {
+  display: flex;
+  flex-direction: column;
+  gap: 32px;
+  padding: 40px var(--margen);
+}
+
+.info-preguntas {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+  flex: none;
+  align-self: flex-start;
+}
+
+/* "TE ACOMPAÑAMOS A ELEGIR" */
+.info-preguntas p {
+  color: var(--dorado);
+  font-size: 14px;
+  font-weight: 500;
+}
+
+.info-preguntas h2 {
+  font-size: 40px;
+  line-height: 44px;
+}
+
+.info-preguntas small {
+  color: var(--gris-azul);
+}
+.info-preguntas img {
+  width: 100%;
+  aspect-ratio: 361 / 240;
+  object-fit: cover;
+  border-radius: var(--radio);
+}
+
+.preguntas {
+  flex: 1;
+}
+
+.preguntas li {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  padding: 24px 0;
+  border-top: 1px solid var(--borde);
+}
+
+.preguntas li:last-child {
+  border-bottom: 1px solid var(--borde);
+}
+
+.preguntas li p {
+  font-size: 16px;
+  line-height: 24px;
+  font-weight: 500;
+}
+
+.preguntas small {
+  color: var(--gris-azul);
+}
+div small{
+  color: var(--dorado)
+}
+
+
+/* ---------- 3.7 FOOTER ---------- */
+/* El <footer class="footer"> del HTML está vacío; el contenido real está en el
+   <ul> que viene justo después (hijo directo de <main>). Se estiliza ese <ul>. */
+.footer {
+  display: none;
+}
+
+/* Móvil: una columna */
+main > ul {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 40px;
+  padding: 24px var(--margen) 56px;
+  background: var(--footer);
+}
+
+main > ul > li {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  max-width: none;
+}
+
+/* Títulos de cada columna */
+main > ul > li > p {
+  margin-bottom: 12px;
+  font-size: 20px;
+  line-height: 30px;
+  font-weight: 500;
+}
+
+/* Logo del footer */
+main > ul #logo p {
+  font-family: var(--fuente-logo);
+  font-size: 24px;
+  line-height: 1;
+  color: var(--dorado);
+}
+
+
+/* ==========================================================================
+   4. CATÁLOGO (index2.html)
+   Usa las mismas clases de producto de arriba (.top-products-list,
+   .producto-content, .producto-info). Solo cambia el título de la página.
+   (en index.html .Perfumes está dentro de <main>; en index2.html está
+   directo en <body>, por eso "body > .Perfumes" solo afecta al catálogo)
+   ========================================================================== */
+body > .Perfumes {
+  min-height: 100vh;
+  padding-top: 56px;
+}
+
+body > .Perfumes > p {
+  font-size: 40px;
+  line-height: 44px;
+  font-weight: 400;
+  color: var(--dorado);
+}
+
+
+/* ==========================================================================
+   5. ESCRITORIO (pantallas de 769px o más — Figma: 1440px)
+   Solo se cambian las medidas que son distintas en el diseño de escritorio.
+   ========================================================================== */
+@media (min-width: 769px) {
+
+  :root {
+    --margen: 40px;
+    --separacion: 24px;
+  }
+
+  .logo img {
+  height: 40px;
+}
+  /* Botones más grandes */
+  .btn,
+  .boton-enlace {
+    padding: 12px 24px;
+    font-size: 16px;
+  }
+
+  /* Hero */
+  .hero {
+    min-height: 832px;
+  }
+
+  /* Menú: una sola fila, enlaces en el centro */
+  .navbar {
+    flex-wrap: nowrap;
+    gap: 24px;
+    padding: 32px var(--margen);
+  }
+
+  .navbar > div:nth-child(2) {
+    order: 0;
+    width: auto;
+    overflow-x: visible;
+  }
+
+  .navbar-links {
+    gap: 48px;
+    font-size: 16px;
+  }
+
+  .navbar-links a {
+    white-space: normal;
+  }
+
+  .btn-whatsapp {
+    padding: 7px 16px 7px 9px;
+    font-size: 16px;
+  }
+
+  .btn-whatsapp img {
+    width: 28px;
+    height: 28px;
+  }
+
+  .hero-seccion {
+    padding: 60px 80px;
+  }
+
+  .hero-text {
+    gap: 24px;
+  }
+
+  .hero-text h1 {
+    font-size: 84px;
+    line-height: 80px;
+  }
+
+  /* Listas de productos: 4 columnas */
+  .top-products {
+    padding: 120px var(--margen);
+  }
+
+  .top-products-text {
+    min-height: 56px;
+    margin-bottom: 40px;
+  }
+
+  .Perfumes {
+    row-gap: 40px;
+    padding: 80px var(--margen);
+  }
+
+  .top-products-text p,
+  .Perfumes > p {
+    font-size: 24px;
+    line-height: 32px;
+  }
+
+  .top-products-list {
+    grid-template-columns: repeat(4, 1fr);
+  }
+
+  .top-products-list li {
+    gap: 4px;
+  }
+
+  .producto-content {
+    aspect-ratio: 322 / 338;
+    margin-bottom: 12px;
+  }
+
+  .producto-content p {
+    top: 16px;
+    left: 16px;
+    padding: 4px 16px;
+    font-size: 14px;
+    line-height: 24px;
+  }
+
+  .producto-content img:nth-of-type(1) {
+    top: 16px;
+    right: 16px;
+    width: 24px;
+    height: 24px;
+  }
+
+  /* Textos de la tarjeta: tamaños de escritorio, descripción completa */
+  .producto-info p:first-child {
+    font-size: 16px;
+    line-height: 24px;
+  }
+
+  .producto-info p:last-child {
+    display: block;
+    -webkit-line-clamp: unset;
+    line-clamp: unset;
+    overflow: visible;
+    font-size: 14px;
+    line-height: 20px;
+  }
+
+  .top-products-list li > small {
+    font-size: 16px;
+    line-height: 24px;
+  }
+
+  /* Galería: tres tarjetas en fila */
+  .galeria {
+    padding: 80px var(--margen);
+  }
+
+  .galeria ul {
+    grid-template-columns: repeat(3, 1fr);
+  }
+
+  .galeria li {
+    aspect-ratio: 437 / 672;
+  }
+
+  /* Sobre nosotros: texto a la izquierda, imagen a la derecha */
+  .sobre-nosotros {
+    flex-direction: row;
+    align-items: center;
+    gap: 80px;
+    padding: 80px var(--margen);
+  }
+
+  .sobre-nosotros > img {
+    width: 50%;
+    max-width: 640px;
+    aspect-ratio: 640 / 560;
+  }
+
+  /* Reseñas: tres por fila */
+  #resenas {
+    padding: 120px var(--margen);
+  }
+
+  #resenas > p {
+    font-size: 24px;
+    line-height: 32px;
+  }
+
+  #resenas > small {
+    font-size: 16px;
+  }
+
+  #resenas > ul {
+    grid-template-columns: repeat(3, 1fr);
+    margin-top: 40px;
+  }
+
+  #resenas li {
+    min-height: 488px;
+    padding: 24px;
+  }
+
+  #resenas li > p {
+    font-size: 20px;
+    line-height: 32px;
+  }
+
+  /* Preguntas frecuentes: título a la izquierda, preguntas a la derecha */
+  .seccion-preguntas-frecuentes {
+    flex-direction: row;
+    gap: 80px;
+    padding: 80px var(--margen);
+  }
+
+  .info-preguntas {
+    flex: 0 0 390px;
+  }
+
+  .info-preguntas img {
+  aspect-ratio: 390 / 420;
+}
+
+  .preguntas li p {
+    font-size: 20px;
+    line-height: 30px;
+    font-weight: 400;
+  }
+
+  /* Footer: columnas en fila */
+  main > ul {
+    flex-direction: row;
+    gap: 60px;
+    padding: 100px 80px;
+  }
+
+  main > ul > li {
+    max-width: 260px;
+  }
+
+  /* Catálogo: título grande */
+  body > .Perfumes > p {
+    font-size: 84px;
+    line-height: 1.1;
+  }
 }
