@@ -1,4 +1,26 @@
+/* ==========================================================================
+   ESSENZA — main.css  (MOBILE FIRST)
+   Un solo archivo para index.html e index2.html (catálogo).
+   Valores tomados del Figma "Pagina Essenza" (móvil 393px / escritorio 1440px).
 
+   Cómo funciona:
+     - Todo lo que está FUERA del @media es el diseño MÓVIL (la base).
+     - El bloque @media (min-width: 769px) del final solo cambia lo que es
+       distinto en ESCRITORIO.
+
+   Orden del archivo:
+     1. Variables (colores, fuentes, medidas)  <- aquí se cambia el estilo
+     2. Base (body, textos, botón)
+     3. Secciones de index.html, de arriba hacia abajo
+     4. Catálogo (index2.html)
+     5. Animaciones
+     6. Escritorio (@media min-width: 769px)
+   ========================================================================== */
+
+
+/* ==========================================================================
+   1. VARIABLES  (valores móvil; escritorio los cambia en la sección 6)
+   ========================================================================== */
 :root {
   /* Colores */
   --fondo:        #08162F;   /* azul oscuro principal */
@@ -27,10 +49,6 @@
    ========================================================================== */
 * {
   box-sizing: border-box;
-}
-.logo img {
-  height: 24px;
-  width: auto;
 }
 
 body {
@@ -64,6 +82,18 @@ h1, h2 {
   font-size: 14px;
   line-height: 1;
   color: var(--dorado);
+}
+
+/* Logo en imagen: se fija la altura y el ancho se ajusta solo (así no se deforma).
+   Sirve para el logo del menú (primer elemento de .navbar) o para uno con clase .logo */
+.logo img,
+.navbar > :first-child img {
+  display: block;
+  width: auto;
+  height: 48px;
+  max-width: none;
+  object-fit: contain;
+  border-radius: var(--radio-chico);
 }
 
 /* Botón dorado en forma de píldora.
@@ -345,6 +375,19 @@ h1, h2 {
   background: rgba(8, 22, 47, 0.3);
 }
 
+/* Cada tarjeta es un enlace al catálogo filtrado */
+.galeria li > a {
+  display: block;
+  width: 100%;
+  height: 100%;
+  cursor: pointer;
+}
+
+.galeria li:has(a:focus-visible) {
+  outline: 2px solid var(--dorado);
+  outline-offset: 2px;
+}
+
 /* Texto centrado sobre la foto */
 .galeria h2 {
   position: absolute;
@@ -538,12 +581,6 @@ h1, h2 {
 .info-preguntas small {
   color: var(--gris-azul);
 }
-.info-preguntas img {
-  width: 100%;
-  aspect-ratio: 361 / 240;
-  object-fit: cover;
-  border-radius: var(--radio);
-}
 
 .preguntas {
   flex: 1;
@@ -569,9 +606,6 @@ h1, h2 {
 
 .preguntas small {
   color: var(--gris-azul);
-}
-div small{
-  color: var(--dorado)
 }
 
 
@@ -607,7 +641,20 @@ main > ul > li > p {
   font-weight: 500;
 }
 
-/* Logo del footer */
+/* Enlaces del footer: dorados para que destaquen */
+main > ul a {
+  color: var(--dorado);
+}
+
+/* Logo del footer en imagen */
+main > ul #logo img {
+  align-self: flex-start;
+  width: auto;
+  height: 56px;
+  object-fit: contain;
+}
+
+/* Logo del footer (si es texto) */
 main > ul #logo p {
   font-family: var(--fuente-logo);
   font-size: 24px;
@@ -635,9 +682,204 @@ body > .Perfumes > p {
   color: var(--dorado);
 }
 
+/* Botones de filtro: Todos / Hombre / Mujer / Unisex */
+.filtros {
+  grid-column: 1 / -1;           /* ocupa todo el ancho de .Perfumes */
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+}
+
+.filtro {
+  padding: 8px 16px;
+  border: 1px solid var(--borde);
+  border-radius: 100px;
+  background: transparent;
+  color: var(--crema);
+  font: inherit;
+  font-size: 14px;
+  font-weight: 500;
+  line-height: 20px;
+  cursor: pointer;
+  transition: background 0.2s ease, color 0.2s ease, border-color 0.2s ease;
+}
+
+.filtro[aria-pressed="true"] {
+  border-color: var(--dorado);
+  background: var(--dorado);
+  color: var(--fondo);
+}
+
+.filtro:focus-visible {
+  outline: 2px solid var(--dorado);
+  outline-offset: 2px;
+}
+
+.filtros-contador {
+  margin-left: 4px;
+  color: var(--gris-azul);
+  font-size: 12px;
+}
+
+/* Las tarjetas ocultadas por el filtro (el display:flex de arriba pisaría a [hidden]) */
+.top-products-list li[hidden] {
+  display: none;
+}
+
 
 /* ==========================================================================
-   5. ESCRITORIO (pantallas de 769px o más — Figma: 1440px)
+   5. ANIMACIONES
+   Todas son pequeñas y de poca duración. Los efectos "hover" solo se activan
+   en dispositivos con mouse (en el celular se quedarían pegados al tocar).
+   Si la persona tiene activado "reducir movimiento" en su sistema, al final
+   de esta sección se apagan todas.
+   ========================================================================== */
+
+/* Al hacer clic en un enlace del menú (#sobre-nosotros, etc.) la página se
+   desliza en vez de saltar */
+html {
+  scroll-behavior: smooth;
+}
+
+/* ---------- Movimientos reutilizables ---------- */
+@keyframes subir-y-aparecer {
+  from { opacity: 0; transform: translateY(24px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+/* ---------- Al cargar la página: el texto del hero sube suavemente ---------- */
+.hero-text {
+  animation: subir-y-aparecer 0.8s ease-out both;
+}
+
+.hero-text p {
+  animation: subir-y-aparecer 0.8s ease-out 0.15s both;
+}
+
+.hero-text .btn {
+  animation: subir-y-aparecer 0.8s ease-out 0.3s both;
+}
+
+/* ---------- Botones: se elevan un poco y se hunden al presionar ---------- */
+.btn,
+.boton-enlace {
+  transition: opacity 0.2s ease, transform 0.2s ease;
+}
+
+.btn-whatsapp {
+  transition: transform 0.2s ease, filter 0.2s ease;
+}
+
+.btn:active,
+.boton-enlace:active,
+.btn-whatsapp:active {
+  transform: scale(0.97);
+}
+
+/* ---------- Efectos con mouse ---------- */
+@media (hover: hover) {
+
+  .btn:hover,
+  .boton-enlace:hover {
+    transform: translateY(-2px);
+  }
+
+  .btn-whatsapp:hover {
+    transform: translateY(-2px);
+    filter: brightness(1.05);
+  }
+
+  /* Menú: subrayado dorado que crece de izquierda a derecha */
+  .navbar-links a {
+    padding-bottom: 4px;
+    background: linear-gradient(var(--dorado), var(--dorado)) no-repeat 0 100% / 0 1px;
+    transition: color 0.2s ease, background-size 0.3s ease;
+  }
+
+  .navbar-links a:hover {
+    background-size: 100% 1px;
+  }
+
+  /* Galería: zoom en la foto y la capa azul se aclara */
+  .galeria img {
+    transition: transform 0.6s ease;
+  }
+
+  .galeria li:hover img {
+    transform: scale(1.06);
+  }
+
+  .galeria li::after {
+    transition: background 0.4s ease;
+  }
+
+  .galeria li:hover::after {
+    background: rgba(8, 22, 47, 0.12);
+  }
+
+  /* Reseñas: zoom suave en la foto de fondo */
+  .resenas-info > img {
+    transition: transform 0.6s ease;
+  }
+
+  #resenas li:hover .resenas-info > img {
+    transform: scale(1.04);
+  }
+
+  /* Preguntas frecuentes: la línea de arriba se vuelve dorada */
+  .preguntas li {
+    transition: border-color 0.3s ease;
+  }
+
+  .preguntas li:hover {
+    border-top-color: var(--dorado);
+  }
+
+  /* Footer: los enlaces dorados se subrayan al pasar el mouse */
+  main > ul a {
+    text-underline-offset: 4px;
+    transition: opacity 0.2s ease;
+  }
+
+  main > ul a:hover {
+    text-decoration: underline;
+    opacity: 0.85;
+  }
+}
+
+/* ---------- Al hacer scroll: las secciones aparecen al entrar en pantalla ----------
+   Solo en navegadores que lo soportan (Chrome, Edge, Safari reciente).
+   En los demás todo se ve normal, sin animación. */
+@supports (animation-timeline: view()) {
+  .galeria li,
+  .sobre-nosotros-text,
+  .sobre-nosotros > img,
+  #resenas li,
+  .preguntas li {
+    animation: subir-y-aparecer linear both;
+    animation-timeline: view();
+    animation-range: entry 0% entry 35%;
+  }
+}
+
+/* ---------- Accesibilidad: sin movimiento si la persona lo pidió ---------- */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation: none !important;
+    transition: none !important;
+  }
+}
+
+
+/* ==========================================================================
+   6. ESCRITORIO (pantallas de 769px o más — Figma: 1440px)
    Solo se cambian las medidas que son distintas en el diseño de escritorio.
    ========================================================================== */
 @media (min-width: 769px) {
@@ -647,9 +889,15 @@ body > .Perfumes > p {
     --separacion: 24px;
   }
 
-  .logo img {
-  height: 40px;
-}
+  .logo {
+    font-size: 24px;
+  }
+
+  .logo img,
+  .navbar > :first-child img {
+    height: 64px;
+  }
+
   /* Botones más grandes */
   .btn,
   .boton-enlace {
@@ -843,10 +1091,6 @@ body > .Perfumes > p {
     flex: 0 0 390px;
   }
 
-  .info-preguntas img {
-  aspect-ratio: 390 / 420;
-}
-
   .preguntas li p {
     font-size: 20px;
     line-height: 30px;
@@ -868,5 +1112,20 @@ body > .Perfumes > p {
   body > .Perfumes > p {
     font-size: 84px;
     line-height: 1.1;
+  }
+
+  .filtros {
+    gap: 12px;
+  }
+
+  .filtro {
+    padding: 10px 24px;
+    font-size: 16px;
+    line-height: 24px;
+  }
+
+  .filtros-contador {
+    margin-left: 8px;
+    font-size: 14px;
   }
 }
