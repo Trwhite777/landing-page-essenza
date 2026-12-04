@@ -9,29 +9,23 @@
    encuentra en la página lo que necesita (.navbar, .preguntas, etc.).
    Incluir al final del <body>:  <script src="js/main.js"></script>
    ========================================================================== */
-   document.addEventListener('DOMContentLoaded', function () {
-    var lista = document.querySelector('.top-products-list');
+   /* ----------------------------------------------------------------------
+      0. FILTRO POR CATEGORÍA (Todos / Hombre / Mujer / Unisex)
+      Solo actúa en el catálogo (donde existe la barra .filtros).
+      También lee ?genero=hombre|mujer|unisex, que es lo que envían los
+      botones Él / Ella / Unisex de la página principal.
+      ---------------------------------------------------------------------- */
+document.addEventListener('DOMContentLoaded', function () {
+    var barra = document.querySelector('.filtros');
+    if (!barra) return;                          // en main.html no hace nada
+    var lista = barra.parentNode.querySelector('.top-products-list');
     if (!lista) return;
 
     var tarjetas = lista.querySelectorAll(':scope > li');
-    var validos = { todos: 1, hombre: 1, mujer: 1, unisex: 1 };
-    var alias = { el: 'hombre', ella: 'mujer' };
-
-    // Botones: se usan los del HTML o se crean si no existen
-    var barra = document.querySelector('.filtros');
-    if (!barra) {
-        barra = document.createElement('div');
-        barra.className = 'filtros';
-        barra.innerHTML =
-            '<button class="filtro" type="button" data-filtro="todos">Todos</button>' +
-            '<button class="filtro" type="button" data-filtro="hombre">Hombre</button>' +
-            '<button class="filtro" type="button" data-filtro="mujer">Mujer</button>' +
-            '<button class="filtro" type="button" data-filtro="unisex">Unisex</button>' +
-            '<span class="filtros-contador" id="contador" aria-live="polite"></span>';
-        lista.parentNode.insertBefore(barra, lista);
-    }
     var botones = barra.querySelectorAll('.filtro');
     var contador = barra.querySelector('.filtros-contador');
+    var validos = { todos: 1, hombre: 1, mujer: 1, unisex: 1 };
+    var alias = { el: 'hombre', ella: 'mujer' };
 
     function etiqueta(tarjeta) {
         var p = tarjeta.querySelector('.producto-content p');
@@ -43,7 +37,7 @@
         tarjetas.forEach(function (t) {
             var mostrar = genero === 'todos' || etiqueta(t) === genero;
             t.hidden = !mostrar;
-            t.style.display = mostrar ? '' : 'none';   // funciona aunque el CSS no tenga la regla [hidden]
+            t.style.display = mostrar ? '' : 'none';
             if (mostrar) visibles++;
         });
         botones.forEach(function (b) {
@@ -55,7 +49,7 @@
         if (actualizarUrl) {
             try {
                 history.replaceState(null, '', genero === 'todos' ? location.pathname : '?genero=' + genero);
-            } catch (e) { /* algunos navegadores no lo permiten al abrir el archivo directo; no afecta al filtro */ }
+            } catch (e) { /* al abrir el archivo directo algunos navegadores no lo permiten; el filtro igual funciona */ }
         }
     }
 
@@ -146,7 +140,7 @@
     ScrollReveal().reveal('.producto-content', {
       delay: 375,
       duration: 500,
-      reset: true
+      reset: false,
     });
 
 })();
