@@ -1340,7 +1340,7 @@ html {
     padding: 24px;
   }
 
-  #resenas li > p {
+  #resenas li  p {
     font-size: 20px;
     line-height: 32px;
   }

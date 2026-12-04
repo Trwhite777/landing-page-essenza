@@ -306,4 +306,13 @@
         abrirItem(armados[0], true);
         console.info('[Essenza] Preguntas desplegables listas (' + armados.length + ').');
     });
+
+
+
+    ScrollReveal().reveal('.producto-content', {
+      delay: 375,
+      duration: 500,
+      reset: true
+    });
+
 })();
