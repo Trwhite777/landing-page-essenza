@@ -9,6 +9,10 @@
     <link href="https://fonts.googleapis.com/css2?family=Climate+Crisis&family=Hanken+Grotesk:wght@400;500&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="css/main.css">
     <script src="https://unpkg.com/scrollreveal"></script>
+
+
+
+    
 </head>
 <body>
 
@@ -5196,5 +5200,17 @@
     </div>
     <script src="js/main.js"></script>
     <script src="js/catalogo.js"></script>
+    <script>
+        document.addEventListener('DOMContentLoaded', function () {
+            if (window.ScrollReveal && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+                window.ScrollReveal().reveal('.top-products-list > li', {
+                    origin: 'bottom',
+                    distance: '24px',
+                    duration: 600,
+                    easing: 'ease-out'
+                });
+            }
+        });
+    </script>
 </body>
 </html>

@@ -140,13 +140,4 @@
         setTimeout(ocultarLoader, TIEMPO_MAXIMO);
     });
 
-    
-
-
-    ScrollReveal().reveal('.producto-content', {
-      delay: 375,
-      duration: 500,
-      reset: true
-    });
-
 })();
