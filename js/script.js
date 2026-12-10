@@ -220,7 +220,7 @@ document.addEventListener('DOMContentLoaded', function () {
     });
 
     if (window.ScrollReveal && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
-        window.ScrollReveal().reveal('.galeria, .top-products-list , .top-products , .Perfumes', {
+        window.ScrollReveal().reveal('.galeria,  .Perfumes', {
             delay: 200,
             duration: 300,
             reset: false,
