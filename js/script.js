@@ -1,5 +1,5 @@
 /* ==========================================================================
-   ESSENZA — main.js
+   ESSENZA — script.js
    Funciones de la página:
      1. Pantalla de carga
      2. Menú hamburguesa (móvil)
@@ -7,7 +7,7 @@
 
    Se usa igual en index.html y en el catálogo: cada función solo actúa si
    encuentra en la página lo que necesita (.navbar, .preguntas, etc.).
-   Incluir al final del <body>:  <script src="js/main.js"></script>
+   Incluir al final del <body>:  <script src="js/script.js"></script>
    ========================================================================== */
    /* ----------------------------------------------------------------------
       0. FILTRO POR CATEGORÍA (Todos / Hombre / Mujer / Unisex)
@@ -17,7 +17,7 @@
       ---------------------------------------------------------------------- */
 document.addEventListener('DOMContentLoaded', function () {
     var barra = document.querySelector('.filtros');
-    if (!barra) return;                          // en main.html no hace nada
+    if (!barra) return;                          // en index.html no hace nada
     var lista = barra.parentNode.querySelector('.top-products-list');
     if (!lista) return;
 
@@ -32,6 +32,7 @@ document.addEventListener('DOMContentLoaded', function () {
         return p ? p.textContent.trim().toLowerCase() : '';
     }
 
+
     function aplicar(genero, actualizarUrl) {
         var visibles = 0;
         tarjetas.forEach(function (t) {
@@ -40,8 +41,10 @@ document.addEventListener('DOMContentLoaded', function () {
             t.style.display = mostrar ? '' : 'none';
             if (mostrar) visibles++;
         });
+
         botones.forEach(function (b) {
             b.setAttribute('aria-pressed', String(b.dataset.filtro === genero));
+            
         });
         if (contador) {
             contador.textContent = visibles + (visibles === 1 ? ' perfume' : ' perfumes');
@@ -51,6 +54,17 @@ document.addEventListener('DOMContentLoaded', function () {
                 history.replaceState(null, '', genero === 'todos' ? location.pathname : '?genero=' + genero);
             } catch (e) { /* al abrir el archivo directo algunos navegadores no lo permiten; el filtro igual funciona */ }
         }
+
+        if (window.ScrollReveal && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+        window.ScrollReveal().reveal('.top-products-list', {
+            delay: 375,
+            duration: 500,
+            reset: false,
+        });
+    }
+
+
+
     }
 
     botones.forEach(function (b) {
@@ -64,7 +78,7 @@ document.addEventListener('DOMContentLoaded', function () {
 
 (function () {
     'use strict';
-    console.info('[Essenza] main.js cargado.');
+    console.info('[Essenza] script.js cargado.');
 
     // Ejecuta la función cuando el HTML ya está listo (sirve estés donde estés el <script>)
     function listo(fn) {
@@ -135,11 +149,12 @@ document.addEventListener('DOMContentLoaded', function () {
     });
 
     if (window.ScrollReveal && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
-        window.ScrollReveal().reveal('.producto-content', {
-            delay: 375,
+        window.ScrollReveal().reveal('.galeria, .top-products-list , .top-products , .Perfumes', {
+            delay: 500,
             duration: 500,
-            reset: false,
+            reset: true,
         });
     }
 
-})();
+
+}())
