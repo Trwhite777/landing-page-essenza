@@ -46,3 +46,16 @@ Enlace al sitio publicado:
 https://trwhite777.github.io/landing-page-essenza/
 
 Referencia al informe técnico o documentación complementaria:
+Informe: [Informe de la pagina](<Mantenimiento_compressed (1).pdf>)
+El informe incluye:
+
+- **Planificación** 
+- **Análisis de requisitos** 
+- **Diseño** 
+- **Desarrollo** 
+-  **Pruebas** 
+- **Despliegue**
+- **Mantenimiento** 
+- **Conclusiones** 
+- **Referencias** 
+- **Anexos** 
