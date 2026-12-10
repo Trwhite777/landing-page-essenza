@@ -34,7 +34,6 @@
 
   /* Fuentes */
   --fuente:       "Hanken Grotesk", sans-serif;
-  --fuente-logo:  "Climate Crisis", sans-serif;
 
   /* Medidas */
   --margen:       16px;      /* espacio a los lados de la página */
@@ -76,23 +75,10 @@ h1, h2 {
   font-weight: 400;
 }
 
-/* Logo (texto con la fuente Climate Crisis) */
-.logo {
-  font-family: var(--fuente-logo);
-  font-size: 14px;
-  line-height: 1;
-  color: var(--dorado);
-}
-
-/* Logo en imagen: se fija la altura y el ancho se ajusta solo (así no se deforma).
-   Sirve para el logo del menú (primer elemento de .navbar) o para uno con clase .logo */
-.logo img,
-.navbar > :first-child img {
-  display: block;
-  width: auto;
+/* Logo en imagen: se fija la altura y el ancho se ajusta solo (así no se deforma). */
+.logo img {
   height: 48px;
   max-width: none;
-  object-fit: contain;
   border-radius: var(--radio-chico);
 }
 
@@ -111,7 +97,6 @@ h1, h2 {
   font-size: 14px;
   font-weight: 500;
   cursor: pointer;
-  transition: opacity 0.2s ease;
 }
 
 .btn:hover,
@@ -233,7 +218,7 @@ h1, h2 {
 }
 
 /* Menú hamburguesa (móvil).
-   main.js crea el botón .hamburguesa y le pone la clase .menu-movil a .navbar;
+   script.js crea el botón .hamburguesa y le pone la clase .menu-movil a .navbar;
    con .menu-abierto el panel de enlaces se despliega. Sin JavaScript se
    conserva la fila de enlaces deslizable de arriba. */
 .hamburguesa {
@@ -241,14 +226,16 @@ h1, h2 {
   flex-direction: column;
   align-items: center;
   justify-content: center;
+  flex-shrink: 0;
   gap: 5px;
   width: 44px;
   height: 44px;
   padding: 0;
   border: 1px solid rgba(250, 245, 233, 0.4);
   border-radius: 50%;
-  background: rgba(8, 22, 47, 0.35);
+  background: rgba(17, 36, 64, 0.55);
   cursor: pointer;
+  transition: border-color 0.2s ease;
 }
 
 .hamburguesa span {
@@ -283,18 +270,18 @@ h1, h2 {
   overflow: hidden;
   visibility: hidden;
   border-radius: var(--radio);
-  background: rgba(8, 22, 47, 0.94);
+  background: rgba(17, 36, 64, 0.96);
   transition: max-height 0.35s ease, visibility 0.35s;
 }
 
 .navbar.menu-abierto > .menu-panel {
   max-height: 360px;
   visibility: visible;
+  box-shadow: 0 12px 24px rgba(5, 15, 35, 0.45);
 }
 
 /* Enlaces en columna, con línea separadora */
-.navbar.menu-movil .menu-enlaces,
-.navbar.menu-movil > .menu-enlaces {
+.navbar.menu-movil .menu-enlaces {
   display: flex;
   flex-direction: column;
   gap: 0;
@@ -309,8 +296,7 @@ h1, h2 {
   border-bottom: 1px solid rgba(250, 245, 233, 0.12);
 }
 
-.navbar.menu-movil .menu-enlaces li:last-child a,
-.navbar.menu-movil .menu-enlaces > a:last-child {
+.navbar.menu-movil .menu-enlaces li:last-child a {
   border-bottom: 0;
 }
 
@@ -534,7 +520,6 @@ h1, h2 {
   display: block;
   width: 100%;
   height: 100%;
-  cursor: pointer;
 }
 
 .galeria li:has(a:focus-visible) {
@@ -561,7 +546,6 @@ h1, h2 {
 .sobre-nosotros {
   display: flex;
   flex-direction: column;
-  align-items: stretch;
   gap: 32px;
   padding: 40px var(--margen);
   background: var(--superficie);
@@ -608,7 +592,6 @@ h1, h2 {
 .sobre-nosotros > img {
   flex: 1;
   width: 100%;
-  max-width: none;
   aspect-ratio: 361 / 340;
   object-fit: cover;
   border-radius: var(--radio);
@@ -716,7 +699,6 @@ h1, h2 {
   display: flex;
   flex-direction: column;
   gap: 24px;
-  flex: none;
   align-self: flex-start;
 }
 
@@ -763,12 +745,6 @@ h1, h2 {
 }
 
 /* ---------- 3.7 FOOTER ---------- */
-/* El <footer class="footer"> del HTML está vacío; el contenido real está en el
-   <ul> que viene justo después (hijo directo de <main>). Se estiliza ese <ul>. */
-.footer {
-  display: none;
-}
-
 /* Móvil: una columna */
 main > ul {
   display: flex;
@@ -783,7 +759,6 @@ main > ul > li {
   display: flex;
   flex-direction: column;
   gap: 20px;
-  max-width: none;
 }
 
 /* Títulos de cada columna */
@@ -796,22 +771,6 @@ main > ul > li > p {
 
 /* Enlaces del footer: dorados para que destaquen */
 main > ul a {
-  color: var(--dorado);
-}
-
-/* Logo del footer en imagen */
-main > ul #logo img {
-  align-self: flex-start;
-  width: auto;
-  height: 56px;
-  object-fit: contain;
-}
-
-/* Logo del footer (si es texto) */
-main > ul #logo p {
-  font-family: var(--fuente-logo);
-  font-size: 24px;
-  line-height: 1;
   color: var(--dorado);
 }
 
@@ -942,6 +901,9 @@ html {
 
 /* ---------- Efectos con mouse ---------- */
 @media (hover: hover) {
+  .hamburguesa:hover {
+    border-color: var(--dorado);
+  }
 
   .btn:hover,
   .boton-enlace:hover {
@@ -1057,12 +1019,7 @@ html {
     --separacion: 24px;
   }
 
-  .logo {
-    font-size: 24px;
-  }
-
-  .logo img,
-  .navbar > :first-child img {
+  .logo img {
     height: 64px;
   }
 
@@ -1117,21 +1074,19 @@ html {
     visibility: visible;
     border-radius: 0;
     background: none;
+    box-shadow: none;
   }
 
-  .navbar.menu-movil .menu-enlaces,
-  .navbar.menu-movil > .menu-enlaces {
+  .navbar.menu-movil .menu-enlaces {
     flex-direction: row;
     gap: 48px;
     padding: 0;
-    font-size: 16px;
   }
 
   .navbar.menu-movil .menu-enlaces a {
     display: inline;
     padding: 0;
     border-bottom: 0;
-    white-space: normal;
   }
 
   /* con mouse, el subrayado del menú necesita su espacio de 4px */
@@ -1255,7 +1210,6 @@ html {
   }
 
   .sobre-nosotros > img {
-    width: 50%;
     max-width: 640px;
     aspect-ratio: 640 / 560;
   }
@@ -1284,7 +1238,7 @@ html {
     padding: 24px;
   }
 
-  #resenas li  p {
+  #resenas li > p {
     font-size: 20px;
     line-height: 32px;
   }

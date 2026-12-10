@@ -148,11 +148,82 @@ document.addEventListener('DOMContentLoaded', function () {
         setTimeout(ocultarLoader, TIEMPO_MAXIMO);
     });
 
+
+    /* ----------------------------------------------------------------------
+       2. MENÚ HAMBURGUESA (móvil)
+       Busca el menú (.navbar), encuentra el bloque que contiene los enlaces y
+       crea el botón. En escritorio el botón se oculta por CSS y los enlaces
+       van en fila.
+       ---------------------------------------------------------------------- */
+    listo(function () {
+        var nav = document.querySelector('.navbar') || document.querySelector('header nav') || document.querySelector('nav');
+        if (!nav || nav.querySelector('.hamburguesa')) return;
+        nav.classList.add('navbar');
+
+        // Contenedor de los enlaces: .navbar-links o, si no existe, la primera lista del menú
+        var enlaces = nav.querySelector('.navbar-links') || nav.querySelector('ul');
+        if (!enlaces) return;
+
+        // Panel = el hijo directo de .navbar que contiene (o es) la lista de enlaces
+        var panel = enlaces;
+        while (panel.parentElement && panel.parentElement !== nav) panel = panel.parentElement;
+        if (panel.parentElement !== nav) return;
+
+        panel.classList.add('menu-panel');
+        enlaces.classList.add('menu-enlaces');
+        panel.id = panel.id || 'menu-principal';
+
+        var boton = document.createElement('button');
+        boton.type = 'button';
+        boton.className = 'hamburguesa';
+        boton.setAttribute('aria-label', 'Abrir menú');
+        boton.setAttribute('aria-expanded', 'false');
+        boton.setAttribute('aria-controls', panel.id);
+        boton.innerHTML = '<span></span><span></span><span></span>';
+        nav.appendChild(boton);
+        nav.classList.add('menu-movil');
+
+        function alternar(abrir) {
+            var estado = Boolean(abrir);
+            nav.classList.toggle('menu-abierto', estado);
+            boton.setAttribute('aria-expanded', String(estado));
+            boton.setAttribute('aria-label', estado ? 'Cerrar menú' : 'Abrir menú');
+        }
+
+        boton.addEventListener('click', function () {
+            alternar(!nav.classList.contains('menu-abierto'));
+        });
+
+        // Al tocar un enlace del menú, se cierra
+        panel.addEventListener('click', function (e) {
+            if (e.target.closest('a')) alternar(false);
+        });
+
+        // Tocar fuera del menú lo cierra
+        document.addEventListener('click', function (e) {
+            if (nav.classList.contains('menu-abierto') && !nav.contains(e.target)) alternar(false);
+        });
+
+        // Escape lo cierra y devuelve el foco al botón
+        document.addEventListener('keydown', function (e) {
+            if (e.key === 'Escape' && nav.classList.contains('menu-abierto')) {
+                alternar(false);
+                boton.focus();
+            }
+        });
+
+        // Si la pantalla pasa a tamaño escritorio, se reinicia
+        var escritorio = window.matchMedia('(min-width: 769px)');
+        var alCambiar = function (e) { if (e.matches) alternar(false); };
+        if (escritorio.addEventListener) escritorio.addEventListener('change', alCambiar);
+        else if (escritorio.addListener) escritorio.addListener(alCambiar);
+    });
+
     if (window.ScrollReveal && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
         window.ScrollReveal().reveal('.galeria, .top-products-list , .top-products , .Perfumes', {
-            delay: 500,
-            duration: 500,
-            reset: true,
+            delay: 200,
+            duration: 300,
+            reset: false,
         });
     }
 
